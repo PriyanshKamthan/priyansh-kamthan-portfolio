@@ -1,0 +1,209 @@
+<!-- NAV -->
+<nav class="nav" [class.nav--scrolled]="navScrolled">
+  <div class="nav__inner">
+    <span class="nav__logo" (click)="scrollTo('about')">Priyansh Kamthan</span>
+
+    <ul class="nav__links" [class.nav__links--open]="menuOpen">
+      <li *ngFor="let link of navLinks">
+        <a (click)="scrollTo(link)" [class.active]="activeSection === link.toLowerCase()">{{ link }}</a>
+      </li>
+    </ul>
+
+    <div class="nav__right">
+      <!-- Dark mode toggle -->
+      <button class="dark-toggle" (click)="toggleDark()" [attr.aria-label]="darkMode ? 'Light mode' : 'Dark mode'">
+        <span *ngIf="!darkMode">🌙</span>
+        <span *ngIf="darkMode">☀️</span>
+      </button>
+      <button class="nav__hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero__content">
+    <p class="hero__eyebrow animate-on-scroll">Hello, I'm</p>
+    <h1 class="hero__name animate-on-scroll">{{ name }}</h1>
+
+    <!-- Typing animation -->
+    <p class="hero__role animate-on-scroll">
+      <span class="hero__typed">{{ typedText }}</span><span class="hero__cursor">|</span>
+    </p>
+
+    <p class="hero__summary animate-on-scroll">{{ summary }}</p>
+
+    <div class="hero__actions animate-on-scroll">
+      <a [href]="contact.linkedin" target="_blank" class="btn btn--outline">LinkedIn</a>
+      <a [href]="contact.github" target="_blank" class="btn btn--outline">GitHub</a>
+      <!-- Downloadable resume button -->
+      <a href="assets/resume.pdf" download="Priyansh_Kamthan_Resume.pdf" class="btn btn--accent">
+        ↓ Resume
+      </a>
+    </div>
+
+    <div class="hero__meta animate-on-scroll">
+      <span>📍 {{ contact.location }}</span>
+      <span>💻 3+ Years Experience</span>
+      <span>💼 Open to Opportunities</span>
+    </div>
+  </div>
+
+  <div class="hero__decoration animate-on-scroll">
+    <div class="hero__circle hero__circle--1"></div>
+    <img src="assets/profile.jpg" alt="Priyansh Kamthan" class="hero__photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+    <div class="hero__initials" style="display:none">PK</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <h2 class="section__title animate-on-scroll">Experience</h2>
+    <div class="timeline">
+      <div class="timeline__item animate-on-scroll" *ngFor="let job of experience; let i = index">
+        <div class="timeline__marker"><span>{{ experience.length - i }}</span></div>
+        <div class="timeline__card">
+          <div class="timeline__header">
+            <div>
+              <h3 class="timeline__role">{{ job.role }}</h3>
+              <p class="timeline__company">{{ job.company }}</p>
+              <p class="timeline__project">{{ job.project }}</p>
+            </div>
+            <span class="timeline__period">{{ job.period }}</span>
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" *ngFor="let t of job.tech">{{ t }}</span>
+          </div>
+          <ul class="timeline__highlights">
+            <li *ngFor="let h of job.highlights">{{ h }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section--alt" id="skills">
+  <div class="container">
+    <h2 class="section__title animate-on-scroll">Technical Skills</h2>
+    <div class="skills__grid">
+      <div class="skill-card animate-on-scroll" *ngFor="let s of skills">
+        <h3 class="skill-card__category">{{ s.category }}</h3>
+        <div class="skill-card__items">
+          <div class="skill-pill" *ngFor="let item of s.items">
+            <i [class]="item.icon + ' colored'" title="{{ item.name }}"></i>
+            <span>{{ item.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <h2 class="section__title animate-on-scroll">Projects</h2>
+    <div class="projects__grid">
+      <div class="project-card animate-on-scroll" *ngFor="let p of projects">
+        <div class="project-card__header">
+          <div>
+            <h3 class="project-card__name">{{ p.name }}</h3>
+            <p class="project-card__subtitle">{{ p.subtitle }}</p>
+          </div>
+          <a [href]="p.github" target="_blank" class="project-card__gh" title="View on GitHub">
+            <i class="devicon-github-original"></i>
+          </a>
+        </div>
+        <p class="project-card__desc">{{ p.description }}</p>
+        <ul class="project-card__highlights">
+          <li *ngFor="let h of p.highlights">{{ h }}</li>
+        </ul>
+        <div class="project-card__tech">
+          <span class="tag" *ngFor="let t of p.tech">{{ t }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section--alt" id="education">
+  <div class="container">
+    <h2 class="section__title animate-on-scroll">Education</h2>
+    <div class="edu__card animate-on-scroll">
+      <div class="edu__main">
+        <div class="edu__icon">🎓</div>
+        <div>
+          <h3 class="edu__degree">{{ education.degree }}</h3>
+          <p class="edu__university">{{ education.university }}</p>
+          <p class="edu__year">Class of {{ education.year }}</p>
+        </div>
+        <div class="edu__cgpa">
+          <span class="edu__cgpa-value">{{ education.cgpa }}</span>
+          <span class="edu__cgpa-label">CGPA</span>
+        </div>
+      </div>
+      <div class="edu__prev">
+        <div class="edu__prev-item">
+          <span class="edu__prev-label">Class XII</span>
+          <span class="edu__prev-score">{{ education.class12 }}</span>
+        </div>
+        <div class="edu__prev-item">
+          <span class="edu__prev-label">Class X</span>
+          <span class="edu__prev-score">{{ education.class10 }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section__title animate-on-scroll">Get In Touch</h2>
+    <p class="contact__subtitle animate-on-scroll">Open to new opportunities and collaborations. Let's build something great together.</p>
+    <div class="contact__grid">
+      <a [href]="'mailto:' + contact.email" class="contact__card animate-on-scroll">
+        <span class="contact__card-icon">✉</span>
+        <div>
+          <p class="contact__card-label">Email</p>
+          <p class="contact__card-value">{{ contact.email }}</p>
+        </div>
+      </a>
+      <a [href]="contact.linkedin" target="_blank" class="contact__card animate-on-scroll">
+        <span class="contact__card-icon"><i class="devicon-linkedin-plain"></i></span>
+        <div>
+          <p class="contact__card-label">LinkedIn</p>
+          <p class="contact__card-value">priyanshkamthan</p>
+        </div>
+      </a>
+      <a [href]="contact.github" target="_blank" class="contact__card animate-on-scroll">
+        <span class="contact__card-icon"><i class="devicon-github-original"></i></span>
+        <div>
+          <p class="contact__card-label">GitHub</p>
+          <p class="contact__card-value">PriyanshKamthan</p>
+        </div>
+      </a>
+      <a href="https://leetcode.com/priyanshkamthan" target="_blank" class="contact__card animate-on-scroll">
+        <span class="contact__card-icon">∑</span>
+        <div>
+          <p class="contact__card-label">LeetCode</p>
+          <p class="contact__card-value">priyanshkamthan</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>Designed & Built by <strong>Priyansh Kamthan</strong></p>
+    <p class="footer__sub">Noida, India · {{ contact.phone }}</p>
+  </div>
+</footer>
