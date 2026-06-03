@@ -135,7 +135,7 @@ export class AppComponent implements OnInit, OnDestroy {
       role: 'Software Engineer',
       period: 'Mar 2023 – Present',
       project: 'Pacific Life Insurance – Full Stack Engineering',
-      tech: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'MySQL', 'Azure'],
+      tech: ['Java', 'Spring Boot', 'Spring MVC', 'Microservices', 'Spring Security', 'Angular', 'MySQL', 'JPA/Hibernate', 'Azure', 'Gradle'],
       highlights: [
         "Developed and enhanced backend modules for a high-volume US insurance platform, contributing to policy management and order-processing workflows across multiple business domains.",
         "Designed, built, and maintained 15+ RESTful APIs consumed by frontend and QA teams, supporting faster feature delivery and cleaner integration contracts across services.",
@@ -152,7 +152,7 @@ export class AppComponent implements OnInit, OnDestroy {
       role: 'Android Developer Intern',
       period: 'Apr 2022 – Jan 2023',
       project: 'Android Applications',
-      tech: ['Java', 'Android', 'Firebase', 'REST APIs', 'SQLite'],
+      tech: ['Android Development', 'Java', 'Firebase', 'Auth', 'Realtime DB', 'Storage', 'REST APIs', 'SQLite'],
       highlights: [
         'Built Android applications consuming REST APIs and Firebase backend services (Auth, Realtime DB, Storage)',
         'Optimized data-fetching and local caching logic, reducing app load time by ~30% and improving UI responsiveness'
