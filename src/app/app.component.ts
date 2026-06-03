@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(private cdr: ChangeDetectorRef) { }
 
   // ── Dark mode ──────────────────────────────────────────────
   darkMode = false;
@@ -133,27 +133,18 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       company: 'Cognizant Technology Solutions',
       role: 'Software Engineer',
-      period: 'Sep 2023 – Present',
+      period: 'Mar 2023 – Present',
       project: 'Pacific Life Insurance – Full Stack Engineering',
       tech: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'MySQL', 'Azure'],
       highlights: [
-        'Architected scalable backend modules for an enterprise-grade US insurance platform covering policy management and order processing',
-        'Designed and optimized 15+ REST APIs, reducing integration turnaround time by ~25% and accelerating release cycles',
-        'Built a complete order booking module end-to-end using Angular with complex business rules and multi-step transactional flows',
-        'Improved application performance by ~40% via SQL optimization, JPA/Hibernate tuning, and database indexing',
-        'Resolved 20+ production and UAT defects, reducing recurring issues by ~35%',
-        'Managed CI/CD pipelines on Azure DevOps in an Agile cross-timezone environment with US stakeholders'
-      ]
-    },
-    {
-      company: 'Cognizant Technology Solutions',
-      role: 'Full Stack Engineering Intern',
-      period: 'Feb 2023 – Aug 2023',
-      project: 'Claim Management System',
-      tech: ['Java', 'Spring Boot', 'Angular', 'JUnit', 'Mockito'],
-      highlights: [
-        'Developed backend services and Angular frontend modules across the full feature lifecycle — design, development, testing, and deployment',
-        'Built REST APIs and wrote unit tests with JUnit and Mockito, ensuring reliable code coverage and reducing deployment bugs'
+        "Developed and enhanced backend modules for a high-volume US insurance platform, contributing to policy management and order-processing workflows across multiple business domains.",
+        "Designed, built, and maintained 15+ RESTful APIs consumed by frontend and QA teams, supporting faster feature delivery and cleaner integration contracts across services.",
+        "Worked within a microservices architecture, contributing to inter-service communication, service boundary adherence, and maintaining stable API contracts across dependent services during feature development and production releases.",
+        "Built Angular-based features including order booking workflows, implementing complex multi-step business rules and transactional processes with a focus on reliability and correctness.",
+        "Improved application performance by tuning SQL queries, applying targeted database indexing, and refining JPA/Hibernate fetch strategies to reduce API response times under high-load conditions.",
+        "Investigated and resolved 20+ production and UAT defects through systematic log analysis, debugging, and root-cause identification — improving application stability and reducing recurrence of critical issues.",
+        "Collaborated with business analysts, QA engineers, and US-based stakeholders to deliver enhancements in an Agile environment, contributing to sprint planning, estimation, and release cycles.",
+        "Managed source control and release workflows in Azure DevOps — PR tracking, release branching, build monitoring, and environment promotions (Dev → UAT → Prod)."
       ]
     },
     {
@@ -232,14 +223,14 @@ export class AppComponent implements OnInit, OnDestroy {
   projects = [
     {
       name: 'InventoryPro',
-      subtitle: 'Inventory Management System',
-      tech: ['Java', 'Spring Boot', 'Angular', 'MySQL', 'Spring AI', 'OpenAI API', 'Android'],
+      subtitle: 'Enterprise Inventory & Sales Management System',
+      tech: ['Java 21', 'Spring Boot 3', 'Spring Security', 'JWT', 'MySQL', 'JPA/Hibernate', 'Angular 20+', 'iText PDF'],
       description: 'Full-stack inventory management system actively deployed and used by a retail business for daily operations.',
       highlights: [
-        'Scalable REST APIs for multi-item transactions, purchases, sales, and taxation workflows',
-        'Optimized MySQL schema for efficient storage and fast retrieval',
-        'AI-powered chatbot using LLM APIs and prompt engineering for order tracking automation',
-        'Bulk Excel import/export and daily/monthly reporting features'
+        "Built a production-oriented full-stack inventory platform covering product, customer, supplier, sales & purchase management with a clean layered architecture and DTO-based REST APIs.",
+        "Implemented JWT auth, role-based access control (Admin/Employee), soft delete/restore, paginated search, centralized exception handling, and Swagger documentation.",
+        "Engineered core business logic — multi-item transaction processing, automatic stock updates, complete audit trail across 5 movement types, transaction reversal with double-reversal prevention, and PDF invoice generation.",
+        "Leveraged AI tools (ChatGPT, Claude) to accelerate architecture decisions, code generation, and debugging."
       ],
       github: 'https://github.com/PriyanshKamthan'
     },
